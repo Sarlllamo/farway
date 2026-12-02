@@ -1,0 +1,359 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>FARWAY — авто из Японии, Кореи, Китая, Европы и США под ключ</title>
+  <meta name="description" content="Подбор, выкуп, доставка и растаможка автомобилей из-за границы под ключ.">
+  <link rel="preconnect" href="https://images.pexels.com">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@400;600;800&family=Manrope:wght@400;500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%2307080d'/%3E%3Cpath d='M6 24 L16 8 L26 24' fill='none' stroke='white' stroke-width='3'/%3E%3Cpath d='M11 24 L16 16 L21 24' fill='none' stroke='%23ff5a1f' stroke-width='3'/%3E%3C/svg%3E">
+  <meta property="og:title" content="FARWAY — авто из-за границы под ключ">
+  <meta property="og:description" content="Подбор, выкуп, доставка и растаможка автомобилей из Японии, Кореи, Китая, Европы, США и ОАЭ.">
+  <meta property="og:image" content="https://images.pexels.com/photos/14692379/pexels-photo-14692379.jpeg?auto=compress&cs=tinysrgb&w=1200">
+  <meta name="theme-color" content="#07080d">
+</head>
+<body>
+
+  <!-- Прелоадер -->
+  <div class="loader" id="loader">
+    <div class="loader__speed"><span id="loaderNum">0</span><small>км/ч</small></div>
+    <div class="loader__road"><i></i></div>
+  </div>
+
+  <div class="cursor-glow" id="cursorGlow"></div>
+
+  <!-- Шапка -->
+  <header class="header" id="header">
+    <a href="#top" class="logo">
+      <svg viewBox="0 0 32 32" width="28" height="28"><path d="M4 24 L16 6 L28 24" fill="none" stroke="currentColor" stroke-width="3"/><path d="M10 24 L16 15 L22 24" fill="none" stroke="var(--accent)" stroke-width="3"/></svg>
+      <span>FARWAY</span>
+    </a>
+    <nav class="nav" id="nav">
+      <a href="#countries">Страны</a>
+      <a href="#calc">Калькулятор</a>
+      <a href="#transit">В пути</a>
+      <a href="#faq">Вопросы</a>
+      <a href="#contact">Контакты</a>
+    </nav>
+    <a href="#contact" class="btn btn--small magnetic">Подобрать авто</a>
+    <button class="burger" id="burger" aria-label="Меню"><i></i><i></i></button>
+  </header>
+
+  <!-- Главная сцена: путь автомобиля по скроллу -->
+  <section class="story" id="top">
+    <div class="story__sticky">
+      <canvas id="scene"></canvas>
+      <div class="story__vignette"></div>
+
+      <div class="story__texts">
+        <div class="stage-text is-active" data-stage="0">
+          <span class="tag">01 — Подбор</span>
+          <h1>Авто из&nbsp;любой точки мира <em>под&nbsp;ключ</em></h1>
+          <p>Япония, Корея, Китай, Европа, США и ОАЭ. Проверяем каждый лот на аукционе, выкупаем и пригоняем к вашему дому.</p>
+          <div class="chips"><span>Mercedes</span><span>BMW</span><span>Toyota</span><span>Zeekr</span><span>+ любые марки</span></div>
+          <div class="stage-actions">
+            <a href="#contact" class="btn magnetic">Оставить заявку</a>
+            <a href="#calc" class="btn btn--ghost magnetic">Рассчитать стоимость</a>
+          </div>
+        </div>
+        <div class="stage-text" data-stage="1">
+          <span class="tag">02 — Море</span>
+          <h2>Морем — <em>под&nbsp;присмотром</em></h2>
+          <p>Машина закреплена ремнями и упорами, груз застрахован. Судно отслеживаете онлайн, а мы держим вас в курсе на каждом этапе.</p>
+          <div class="chips"><span>⚓ Страхование груза</span><span>📍 Трекинг судна</span></div>
+        </div>
+        <div class="stage-text" data-stage="2">
+          <span class="tag">03 — Таможня</span>
+          <h2>Прозрачная <em>таможня</em></h2>
+          <p>Рентген-досмотр, ЭПТС и СБКТС — всё на нас. Пошлины считаем заранее и фиксируем в договоре, никаких «сюрпризов» на границе.</p>
+          <div class="chips"><span class="ok">✓ Пошлины посчитаны заранее</span><span>ЭПТС и СБКТС</span></div>
+        </div>
+        <div class="stage-text" data-stage="3">
+          <span class="tag">04 — Доставка</span>
+          <h2>Эвакуатор <em>до двери</em></h2>
+          <p>Индивидуальный эвакуатор от порта до вашего дома. Машина не наматывает ни километра — фотоотчёт при погрузке и выгрузке.</p>
+          <div class="chips"><span>📸 Фото на каждом этапе</span><span>🚚 Без пробега</span></div>
+        </div>
+        <div class="stage-text" data-stage="4">
+          <span class="tag">05 — Ключи</span>
+          <h2>Ключи — <em>ваши</em></h2>
+          <p>Постановка на учёт, кредит, лизинг и страховка — тоже можем взять на себя.</p>
+          <div class="stage-actions">
+            <a href="#contact" class="btn magnetic">Хочу так же</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="story__counter" id="stageCounter">01 / 05</div>
+      <button class="skip" id="skipStory" type="button">
+        <span class="skip__mouse"></span>
+        <span class="skip__text">Пропустить</span>
+        <svg viewBox="0 0 24 24" width="16" height="16"><path d="M12 5v14M6 13l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+      </button>
+
+      <div class="stages" id="stages">
+        <button data-go="0"><i></i>Подбор</button>
+        <button data-go="1"><i></i>Море</button>
+        <button data-go="2"><i></i>Таможня</button>
+        <button data-go="3"><i></i>Эвакуатор</button>
+        <button data-go="4"><i></i>Ключи</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- Бегущая строка -->
+  <div class="marquee">
+    <div class="marquee__track">
+      <span>TOYOTA</span><span>LEXUS</span><span>HONDA</span><span>KIA</span><span>HYUNDAI</span><span>GENESIS</span><span>ZEEKR</span><span>LI AUTO</span><span>BMW</span><span>MERCEDES-BENZ</span><span>PORSCHE</span><span>AUDI</span>
+      <span>TOYOTA</span><span>LEXUS</span><span>HONDA</span><span>KIA</span><span>HYUNDAI</span><span>GENESIS</span><span>ZEEKR</span><span>LI AUTO</span><span>BMW</span><span>MERCEDES-BENZ</span><span>PORSCHE</span><span>AUDI</span>
+    </div>
+  </div>
+
+  <!-- Цифры -->
+  <section class="section stats">
+    <!-- ЗАМЕНИ цифры на свои реальные -->
+    <div class="stat reveal"><b data-count="6">0</b><span>стран, откуда везём</span></div>
+    <div class="stat reveal"><b data-count="35" data-suffix="+">0</b><span>дней — средний срок из Кореи</span></div>
+    <div class="stat reveal"><b data-count="100" data-suffix="%">0</b><span>сделок по договору</span></div>
+    <div class="stat reveal"><b data-count="24" data-suffix="/7">0</b><span>на связи в мессенджерах</span></div>
+  </section>
+
+  <!-- Страны -->
+  <section class="section" id="countries">
+    <div class="section__head reveal">
+      <span class="tag">Откуда везём</span>
+      <h2>Выберите <em>страну</em> — мы сделаем остальное</h2>
+    </div>
+    <div class="countries">
+      <article class="country tilt reveal" data-country="jp" tabindex="0" role="button" style="--c1:#ff3b5c;--c2:#ffffff">
+        <div class="country__glow"></div>
+        <span class="country__code">JP</span>
+        <h3>Япония</h3>
+        <p>Аукционы с честными аукционными листами. Праворульные и леворульные авто, отличное состояние.</p>
+        <ul><li><b>40–60</b> дней</li><li>от <b>3</b> лет</li></ul>
+        <span class="country__more">Подробнее <i>→</i></span>
+      </article>
+      <article class="country tilt reveal" data-country="kr" tabindex="0" role="button" style="--c1:#3b6cff;--c2:#ff3b5c">
+        <div class="country__glow"></div>
+        <span class="country__code">KR</span>
+        <h3>Корея</h3>
+        <p>Свежие авто с прозрачной историей обслуживания. Kia, Hyundai, Genesis и европейцы с корейского рынка.</p>
+        <ul><li><b>30–45</b> дней</li><li>левый руль</li></ul>
+        <span class="country__more">Подробнее <i>→</i></span>
+      </article>
+      <article class="country tilt reveal" data-country="cn" tabindex="0" role="button" style="--c1:#ff3b3b;--c2:#ffd23b">
+        <div class="country__glow"></div>
+        <span class="country__code">CN</span>
+        <h3>Китай</h3>
+        <p>Новые электромобили и гибриды напрямую от дилеров. Zeekr, Li Auto, BYD и другие.</p>
+        <ul><li><b>25–40</b> дней</li><li>новые авто</li></ul>
+        <span class="country__more">Подробнее <i>→</i></span>
+      </article>
+      <article class="country tilt reveal" data-country="eu" tabindex="0" role="button" style="--c1:#ffd23b;--c2:#ff3b3b">
+        <div class="country__glow"></div>
+        <span class="country__code">EU</span>
+        <h3>Европа</h3>
+        <p>Германия, Нидерланды, Италия. Премиальные авто с сервисной историей у официалов.</p>
+        <ul><li><b>30–50</b> дней</li><li>премиум</li></ul>
+        <span class="country__more">Подробнее <i>→</i></span>
+      </article>
+      <article class="country tilt reveal" data-country="us" tabindex="0" role="button" style="--c1:#3b6cff;--c2:#ffffff">
+        <div class="country__glow"></div>
+        <span class="country__code">US</span>
+        <h3>США</h3>
+        <p>Огромный выбор пикапов и маслкаров, аукционы страховых — выгодно с умом.</p>
+        <ul><li><b>60–90</b> дней</li><li>пикапы, V8</li></ul>
+        <span class="country__more">Подробнее <i>→</i></span>
+      </article>
+      <article class="country tilt reveal" data-country="ae" tabindex="0" role="button" style="--c1:#2bd47d;--c2:#ffffff">
+        <div class="country__glow"></div>
+        <span class="country__code">AE</span>
+        <h3>ОАЭ</h3>
+        <p>Быстрая логистика, дилерские авто и редкие комплектации со всего мира.</p>
+        <ul><li><b>20–35</b> дней</li><li>быстро</li></ul>
+        <span class="country__more">Подробнее <i>→</i></span>
+      </article>
+    </div>
+  </section>
+
+  <!-- Калькулятор -->
+  <section class="section" id="calc">
+    <div class="section__head reveal">
+      <span class="tag">Калькулятор</span>
+      <h2>Сколько будет стоить <em>под ключ</em></h2>
+    </div>
+    <div class="calc reveal">
+      <form class="calc__form" id="calcForm">
+        <label>Цена авто в стране покупки, ₽
+          <input type="range" id="cPrice" min="500000" max="15000000" step="50000" value="2500000">
+          <output id="cPriceOut">2 500 000 ₽</output>
+        </label>
+        <label>Объём двигателя, см³
+          <input type="range" id="cVolume" min="660" max="5000" step="10" value="1990">
+          <output id="cVolumeOut">1 990 см³</output>
+        </label>
+        <div class="calc__row">
+          <span>Возраст авто</span>
+          <div class="seg" id="cAge">
+            <button type="button" data-v="0">до 3 лет</button>
+            <button type="button" data-v="1" class="on">3–5 лет</button>
+            <button type="button" data-v="2">старше 5</button>
+          </div>
+        </div>
+        <div class="calc__row">
+          <span>Страна</span>
+          <div class="seg" id="cCountry">
+            <button type="button" data-v="jp">Япония</button>
+            <button type="button" data-v="kr" class="on">Корея</button>
+            <button type="button" data-v="cn">Китай</button>
+            <button type="button" data-v="eu">Европа</button>
+            <button type="button" data-v="us">США</button>
+            <button type="button" data-v="ae">ОАЭ</button>
+          </div>
+        </div>
+      </form>
+      <div class="calc__result">
+        <div class="calc__bars" id="calcBars"></div>
+        <div class="calc__total">
+          <span>Итого под ключ ≈</span>
+          <b id="calcTotal">0 ₽</b>
+        </div>
+        <p class="calc__note">Ориентировочный расчёт. Точную сумму с актуальным курсом и ставками посчитает менеджер.</p>
+        <a href="#contact" class="btn magnetic" id="calcToForm">Получить точный расчёт</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- В пути -->
+  <section class="section" id="transit">
+    <div class="section__head reveal">
+      <span class="tag">Прямо сейчас</span>
+      <h2>Машины <em>в пути</em> к клиентам</h2>
+    </div>
+    <!-- Примеры карточек, ЗАМЕНИ на реальные машины -->
+    <div class="transit" id="transitList"></div>
+  </section>
+
+  <!-- Как работаем -->
+  <section class="section" id="how">
+    <div class="section__head reveal">
+      <span class="tag">Как работаем</span>
+      <h2>Пять шагов <em>до ключей</em></h2>
+    </div>
+    <ol class="timeline">
+      <li class="reveal"><b>Заявка</b><span>Обсуждаем бюджет, марку и пожелания. Подбираем варианты.</span></li>
+      <li class="reveal"><b>Договор</b><span>Фиксируем стоимость, сроки и ответственность сторон.</span></li>
+      <li class="reveal"><b>Выкуп и проверка</b><span>Осмотр, фото и видео, проверка истории перед покупкой.</span></li>
+      <li class="reveal"><b>Логистика и таможня</b><span>Доставка, оформление ЭПТС и СБКТС, оплата пошлин.</span></li>
+      <li class="reveal"><b>Передача</b><span>Привозим в ваш город, помогаем с учётом и страховкой.</span></li>
+    </ol>
+  </section>
+
+  <!-- FAQ -->
+  <section class="section" id="faq">
+    <div class="section__head reveal">
+      <span class="tag">Вопросы</span>
+      <h2>Частые <em>вопросы</em></h2>
+    </div>
+    <div class="faq">
+      <details class="reveal"><summary>Сколько нужно внести на старте?</summary><p>Обычно предоплата за авто вносится после выбора конкретного лота и подписания договора. Остальное — по этапам. Условия зависят от страны.</p></details>
+      <details class="reveal"><summary>Что, если машина придёт с повреждениями?</summary><p>Авто страхуется на время перевозки, на каждом этапе делаем фото- и видеоотчёт. Если что-то случилось — решаем по договору.</p></details>
+      <details class="reveal"><summary>Можно ли взять авто в кредит или лизинг?</summary><p>Да, работаем с банками и лизинговыми компаниями. Поможем собрать документы.</p></details>
+      <details class="reveal"><summary>Почему выгоднее, чем в салоне?</summary><p>Вы платите реальную цену рынка страны-экспортёра плюс прозрачные расходы на доставку и таможню, без наценки дилера.</p></details>
+    </div>
+  </section>
+
+  <!-- Заявка -->
+  <section class="section contact" id="contact">
+    <div class="contact__box reveal">
+      <div>
+        <span class="tag">Заявка</span>
+        <h2>Расскажите, какую машину <em>хотите</em></h2>
+        <p>Перезвоним в течение 15 минут и пришлём 3–5 вариантов под ваш бюджет.</p>
+        <div class="contact__links">
+          <!-- ЗАМЕНИ ссылки на свои -->
+          <a href="https://t.me/your_username" target="_blank" class="btn btn--ghost magnetic">Telegram</a>
+          <a href="https://wa.me/79990000000" target="_blank" class="btn btn--ghost magnetic">WhatsApp</a>
+        </div>
+      </div>
+      <form class="form" id="leadForm" novalidate>
+        <div class="field"><input type="text" name="name" placeholder=" " required><label>Как вас зовут</label></div>
+        <div class="field"><input type="tel" name="phone" id="phone" placeholder=" " required inputmode="tel"><label>Телефон</label></div>
+        <div class="field"><input type="text" name="car" id="carField" placeholder=" "><label>Марка и модель (если знаете)</label></div>
+        <div class="form__row">
+          <div class="select" data-name="country" data-placeholder="Страна">
+            <button type="button" class="select__btn"><span class="select__label">Страна</span><span class="select__value">Не важно</span><i></i></button>
+            <ul class="select__list">
+              <li data-v="Не важно" class="on">Не важно</li><li data-v="Япония">🇯🇵 Япония</li><li data-v="Корея">🇰🇷 Корея</li><li data-v="Китай">🇨🇳 Китай</li>
+              <li data-v="Европа">🇪🇺 Европа</li><li data-v="США">🇺🇸 США</li><li data-v="ОАЭ">🇦🇪 ОАЭ</li>
+            </ul>
+            <input type="hidden" name="country" value="Не важно">
+          </div>
+          <div class="select" data-name="budget">
+            <button type="button" class="select__btn"><span class="select__label">Бюджет</span><span class="select__value">2–4 млн ₽</span><i></i></button>
+            <ul class="select__list">
+              <li data-v="до 2 млн ₽"><b>до 2 млн ₽</b><small>Kia, Hyundai, Honda</small></li>
+              <li data-v="2–4 млн ₽" class="on"><b>2–4 млн ₽</b><small>Toyota, Lexus, Zeekr</small></li>
+              <li data-v="4–7 млн ₽"><b>4–7 млн ₽</b><small>BMW X5, Mercedes GLE</small></li>
+              <li data-v="7+ млн ₽"><b>больше 7 млн ₽</b><small>Porsche, G-Class, Land Cruiser 300</small></li>
+            </ul>
+            <input type="hidden" name="budget" value="2–4 млн ₽">
+          </div>
+        </div>
+        <input type="hidden" name="calc" id="calcHidden">
+        <div class="form__calc" id="formCalc" hidden></div>
+        <button class="btn magnetic" type="submit">Отправить заявку</button>
+        <small>Нажимая кнопку, вы соглашаетесь на обработку персональных данных.</small>
+      </form>
+    </div>
+  </section>
+
+  <footer class="footer">
+    <span>© 2026 FARWAY</span>
+    <span>Авто из-за границы под ключ</span>
+    <span class="credit">3D-модель «2019 BMW X7 xDrive40i» — Ddiaz Design, Sketchfab, лицензия CC BY-NC-SA 4.0</span>
+    <a href="#top">Наверх ↑</a>
+  </footer>
+
+
+  <!-- Окно страны -->
+  <div class="modal" id="countryModal" aria-hidden="true">
+    <div class="modal__backdrop" data-close></div>
+    <div class="modal__panel" role="dialog" aria-modal="true">
+      <button class="modal__close" data-close aria-label="Закрыть">✕</button>
+      <div class="modal__hero" id="mHero">
+        <span class="modal__code" id="mCode">JP</span>
+        <div><span class="tag" id="mTag">Направление</span><h3 id="mTitle">Япония</h3></div>
+      </div>
+      <p class="modal__lead" id="mLead"></p>
+      <div class="modal__stats" id="mStats"></div>
+      <h4>Почему отсюда</h4>
+      <ul class="modal__why" id="mWhy"></ul>
+      <h4>Маршрут</h4>
+      <div class="route-line" id="mRoute"></div>
+      <h4>Что чаще всего везут</h4>
+      <div class="chips chips--dark" id="mModels"></div>
+      <div class="modal__actions">
+        <button class="btn magnetic" id="mCalc" type="button">Рассчитать стоимость</button>
+        <button class="btn btn--ghost magnetic" id="mLead2" type="button">Подобрать авто отсюда</button>
+      </div>
+    </div>
+  </div>
+
+  <a class="fab" id="fab" href="https://t.me/your_username" target="_blank" aria-label="Написать в Telegram">
+    <svg viewBox="0 0 24 24" width="24" height="24"><path d="M21.5 4.2 2.9 11.4c-1 .4-1 1.6 0 1.9l4.6 1.5 1.8 5.6c.2.7 1.1.9 1.6.4l2.6-2.4 4.6 3.4c.6.4 1.4.1 1.6-.6l3.2-15.3c.2-1-.7-1.8-1.6-1.4zM9.6 14.4l8.4-7.6-6.6 8.8-.3 3.2-1.5-4.4z" fill="currentColor"/></svg>
+    <span>Написать</span>
+  </a>
+  <div class="progress-top" id="progressTop"></div>
+
+  <div class="toast" id="toast">Заявка отправлена! Скоро свяжемся.</div>
+
+  <script src="js/car-meta.js"></script>
+  <script src="js/scene.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>
